@@ -1,0 +1,421 @@
+[
+ {
+  "id": "a1",
+  "question": "Why does a very deep decision tree do badly on new data?",
+  "gold_doc": "bias_variance",
+  "keywords": [
+   "memorizes noise",
+   "overfitting"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a2",
+  "question": "How can I tell from learning curves that my model has high bias?",
+  "gold_doc": "bias_variance",
+  "keywords": [
+   "both high"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a3",
+  "question": "What helps a model that has high variance?",
+  "gold_doc": "bias_variance",
+  "keywords": [
+   "more training data"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a4",
+  "question": "How does stratified k-fold differ from plain k-fold?",
+  "gold_doc": "cross_validation",
+  "keywords": [
+   "class proportions"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a5",
+  "question": "How should I split data when the rows are ordered in time?",
+  "gold_doc": "cross_validation",
+  "keywords": [
+   "time series split",
+   "expanding"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a6",
+  "question": "Where should hyperparameter tuning happen relative to the final test set?",
+  "gold_doc": "cross_validation",
+  "keywords": [
+   "untouched test set",
+   "inside the cross-validation loop"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a7",
+  "question": "Why is accuracy misleading when one class is rare?",
+  "gold_doc": "classification_metrics",
+  "keywords": [
+   "majority class"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a8",
+  "question": "What does ROC-AUC mean in probability terms?",
+  "gold_doc": "classification_metrics",
+  "keywords": [
+   "random positive scores higher"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a9",
+  "question": "Which curve is more informative than ROC when positives are rare?",
+  "gold_doc": "classification_metrics",
+  "keywords": [
+   "precision-recall"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a10",
+  "question": "Which penalty can drive coefficients exactly to zero?",
+  "gold_doc": "regularization",
+  "keywords": [
+   "l1",
+   "lasso"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a11",
+  "question": "Why standardize features before applying a penalty?",
+  "gold_doc": "regularization",
+  "keywords": [
+   "scale"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a12",
+  "question": "How is the strength of the penalty usually chosen?",
+  "gold_doc": "regularization",
+  "keywords": [
+   "cross-validation"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a13",
+  "question": "What is target leakage? Give an example.",
+  "gold_doc": "data_leakage",
+  "keywords": [
+   "refund"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a14",
+  "question": "Why shouldn't I scale the entire dataset before splitting it?",
+  "gold_doc": "data_leakage",
+  "keywords": [
+   "fitted on the full dataset",
+   "contamination"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a15",
+  "question": "What result is a common warning sign of leakage?",
+  "gold_doc": "data_leakage",
+  "keywords": [
+   "suspiciously high accuracy"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a16",
+  "question": "What does the four-fifths rule say about approval rates?",
+  "gold_doc": "fairness_metrics",
+  "keywords": [
+   "0.8"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a17",
+  "question": "Is deleting the gender column enough to make a model fair?",
+  "gold_doc": "fairness_metrics",
+  "keywords": [
+   "proxy"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a18",
+  "question": "What does equal opportunity require?",
+  "gold_doc": "fairness_metrics",
+  "keywords": [
+   "true positive rates"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a19",
+  "question": "Do feature contributions add up to the model output?",
+  "gold_doc": "shapley_explainability",
+  "keywords": [
+   "additive",
+   "baseline"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a20",
+  "question": "Why is exact Shapley computation expensive?",
+  "gold_doc": "shapley_explainability",
+  "keywords": [
+   "exponentially"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a21",
+  "question": "How does permutation importance work?",
+  "gold_doc": "shapley_explainability",
+  "keywords": [
+   "shuffled"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a22",
+  "question": "What does each new tree in boosting fit?",
+  "gold_doc": "gradient_boosting",
+  "keywords": [
+   "errors",
+   "negative gradient"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a23",
+  "question": "What is the effect of using a smaller learning rate?",
+  "gold_doc": "gradient_boosting",
+  "keywords": [
+   "more trees"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a24",
+  "question": "How does boosting differ from a random forest?",
+  "gold_doc": "gradient_boosting",
+  "keywords": [
+   "mainly reduces bias"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a25",
+  "question": "What is SMOTE?",
+  "gold_doc": "class_imbalance",
+  "keywords": [
+   "synthesizes",
+   "interpolating"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a26",
+  "question": "Should I resample the validation data too?",
+  "gold_doc": "class_imbalance",
+  "keywords": [
+   "only to training folds",
+   "never"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a27",
+  "question": "What can I do instead of resampling an imbalanced set?",
+  "gold_doc": "class_imbalance",
+  "keywords": [
+   "class weights"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a28",
+  "question": "What is the difference between data drift and concept drift?",
+  "gold_doc": "model_monitoring",
+  "keywords": [
+   "relationship between features and the target",
+   "covariate shift"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "a29",
+  "question": "How do you catch drift when labels arrive late?",
+  "gold_doc": "model_monitoring",
+  "keywords": [
+   "early warning"
+  ],
+  "answerable": true,
+  "split": "dev"
+ },
+ {
+  "id": "a30",
+  "question": "Name a statistic used to detect drift.",
+  "gold_doc": "model_monitoring",
+  "keywords": [
+   "population stability index",
+   "kolmogorov"
+  ],
+  "answerable": true,
+  "split": "test"
+ },
+ {
+  "id": "u1",
+  "question": "What is the capital of France?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "dev"
+ },
+ {
+  "id": "u2",
+  "question": "How do convolutional neural networks learn image features?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "dev"
+ },
+ {
+  "id": "u3",
+  "question": "Who won the 2022 football world cup?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "test"
+ },
+ {
+  "id": "u4",
+  "question": "What is the difference between k-means and hierarchical clustering?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "test"
+ },
+ {
+  "id": "u5",
+  "question": "What is the GDP of Sri Lanka?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "dev"
+ },
+ {
+  "id": "u6",
+  "question": "How does principal component analysis reduce dimensionality?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "dev"
+ },
+ {
+  "id": "u7",
+  "question": "Explain how quantum computers factor large numbers.",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "test"
+ },
+ {
+  "id": "u8",
+  "question": "Explain how attention works in transformer models.",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "test"
+ },
+ {
+  "id": "u9",
+  "question": "What is the best pizza topping?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "dev"
+ },
+ {
+  "id": "u10",
+  "question": "What is the best way to deploy a model as a REST API?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "dev"
+ },
+ {
+  "id": "u11",
+  "question": "How tall is Mount Everest?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "easy",
+  "split": "test"
+ },
+ {
+  "id": "u12",
+  "question": "How do I choose the number of clusters for my data?",
+  "gold_doc": null,
+  "keywords": [],
+  "answerable": false,
+  "kind": "hard",
+  "split": "test"
+ }
+]

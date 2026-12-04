@@ -1,0 +1,60 @@
+Rows: train=4800 val=1600 test=1600 | approval rate=50.9%
+
+== 1. Model comparison (test set) ==
+                auc  accuracy    f1  demographic_parity_diff  disparate_impact_ratio  equal_opportunity_diff  equalized_odds_diff  wrongly_rejected_gap
+model                                                                                                                                                 
+logreg-aware 0.968     0.895 0.897                    0.272                   0.576                   0.087                0.087                 0.288
+logreg-blind 0.953     0.873 0.875                    0.071                   0.870                   0.129                0.129                 0.037
+gboost-aware 0.965     0.896 0.898                    0.258                   0.599                   0.058                0.084                 0.263
+gboost-blind 0.948     0.868 0.872                    0.096                   0.831                   0.105                0.105                 0.066
+
+== 2. Proxy leakage: gender predictable from 'blind' features with AUC = 0.634 (0.5 = no leakage)
+
+== 3. Audit by group (0=male, 1=female) ==
+          n  approval_rate   tpr   fpr  wrongly_rejected
+group                                                  
+0      809          0.567 0.843 0.103             0.157
+1      791          0.472 0.948 0.173             0.223
+   wrongly_rejected = share of applicants who deserved approval (fair label) but were rejected
+
+== 4. Mitigation (group thresholds {0: 0.3999999999999999, 1: 0.6499999999999999}) ==
+          n  approval_rate   tpr   fpr  wrongly_rejected
+group                                                  
+0      809          0.601 0.878 0.133             0.122
+1      791          0.415 0.908 0.105             0.294
+   before: {'auc': 0.948, 'accuracy': 0.868, 'f1': 0.872, 'demographic_parity_diff': 0.096, 'disparate_impact_ratio': 0.831, 'equal_opportunity_diff': 0.105, 'equalized_odds_diff': 0.105, 'wrongly_rejected_gap': 0.066}
+   after : {'auc': 0.948, 'accuracy': 0.887, 'f1': 0.889, 'demographic_parity_diff': 0.186, 'disparate_impact_ratio': 0.69, 'equal_opportunity_diff': 0.03, 'equalized_odds_diff': 0.03, 'wrongly_rejected_gap': 0.172}
+   CAUTION: equal-opportunity is measured against the *biased* historical labels. It improves on that
+   yardstick (equal_opportunity_diff down) but gets WORSE against the fair labels (wrongly_rejected_gap up)
+   and widens the approval gap. Fairness metrics are only as trustworthy as the labels behind them.
+
+== 5. Global feature importance (permutation, AUC drop) ==
+              feature  importance   std
+0       credit_score       0.185 0.009
+1             income       0.080 0.003
+2        loan_amount       0.058 0.004
+3     debt_to_income       0.054 0.005
+4     has_collateral       0.032 0.002
+5  num_late_payments       0.026 0.002
+6   employment_years       0.013 0.003
+7   loan_term_months       0.004 0.001
+8                age       0.001 0.001
+
+== 6. Rejected applicant: P(approve) = 0.01 (population baseline 0.49) ==
+                      value  contribution
+credit_score        599.000        -0.237
+loan_amount       50400.000        -0.115
+num_late_payments     1.000        -0.058
+has_collateral        0.000        -0.048
+income            46700.000        -0.040
+debt_to_income        0.294        -0.019
+loan_term_months     36.000        -0.005
+age                  42.000         0.019
+employment_years     19.800         0.024
+
+   Recourse found: True  P(approve) 0.01 -> 0.56
+   - loan_amount: 50400 -> 43200
+   - credit_score: 599 -> 619
+   - debt_to_income: 0.294 -> 0.174
+
+Saved reports/audit_overview.png, reports/local_explanation.png, reports/metrics.json
