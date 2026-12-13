@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit XAI &amp; RAG Lab</title><link rel="icon" href="/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:4vw 5%;max-width:1220px;background:radial-gradient(ellipse at top right,#25204b,transparent 60%),#090e1c;color:#f4f6ff;font:16px/1.55 system-ui}
+header,label{display:flex;align-items:center;justify-content:space-between}
+a,output,small{color:#52efc6}
+a{text-underline-offset:5px}
+h1{font-size:clamp(34px,5vw,68px);letter-spacing:-.055em;margin:40px 0 0}
+h2{font-size:26px;margin:8px 0 18px;letter-spacing:-.04em}
+p,footer{color:#b7c2dc}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:22px;margin:32px 0}
+section{background:#131c31;border:1px solid #303c59;border-radius:22px;padding:clamp(18px,3vw,36px);min-width:0}
+small{font: bold 13px monospace;letter-spacing:2px}
+input,select{width:100%;accent-color:#52efc6;margin:8px 0 18px}
+select,input[type=search]{background:#090e1c;color:white;border:1px solid #526184;border-radius:9px;font:inherit;padding:10px}
+section+section small,b{color:#c8afff}
+article{padding:18px;background:#0b1224;border-radius:12px;border-left:3px solid #52efc6}
+#answer{border-color:#bb97ff}
+strong{font-size:30px;color:#52efc6}
+footer,details{font-size:14px}summary{cursor:pointer}
+</style>
+<header><img src="icon.svg" width="42" alt="Lab"><a href="https://github.com/AmjadAzward/credit-xai-rag-lab">View on GitHub ↗</a></header>
+<h1>Credit XAI &amp; RAG Lab</h1>
+<p>Explore how a model scores a fictional applicant and when a retrieval system declines to answer.</p>
+<main>
+<section><small>01 / SYNTHETIC CREDIT</small><h2>Test a loan scenario</h2>
+<label for="income">Annual income <output></output></label><input type="range" id="income" min="30000" max="120000" step="5000" value="60000">
+<label for="loan">Loan amount <output></output></label><input type="range" id="loan" min="5000" max="80000" step="5000" value="30000">
+<label for="score">Credit score <output></output></label><input type="range" id="score" min="400" max="850" step="10" value="640">
+<article aria-live="polite">Predicted approval probability<br><strong id="prob"></strong><div id="decision"></div></article>
+<p>Trained on synthetic decisions with historical bias. For education only.</p>
+<details><summary>Fixed applicant details</summary>Age 35, employed 6 years, 34% debt-to-income, two late payments, no collateral, 36-month term.</details></section>
+<section><small>02 / BM25 RETRIEVAL</small><h2>Inspect a RAG answer</h2>
+<label for="query">Search 42 benchmark questions</label><input id="query" type="search" placeholder="Try overfitting or accuracy">
+<label for="cases">Matching questions</label><select id="cases"></select>
+<div aria-live="polite"><b id="question"></b><p id="info"></p><article id="answer"></article><p id="source"></p></div>
+</section></main>
+<footer>Precomputed model outputs · 10 source documents · Two sentences per chunk · Abstention below 45% coverage</footer>
+<script src="lab.js"></script></html>

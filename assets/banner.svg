@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 235">
+<defs><linearGradient id="bg"><stop stop-color="#09172f"/><stop offset="1" stop-color="#392369"/></linearGradient></defs>
+<rect width="1080" height="235" rx="22" fill="url(#bg)"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="55" y="60" fill="#52efc6" font-size="18" letter-spacing="5">MACHINE LEARNING</text>
+<text x="52" y="133" fill="white" font-size="60" font-weight="bold">Credit XAI &amp; RAG Lab</text>
+<text x="55" y="184" fill="#d2ccff" font-size="23">Model explanations   /   Fairness audits   /   Retrieval evaluation</text></g>
+<g fill="none" stroke="#52efc6" stroke-width="24"><path d="M830 180V118 M884 180V54 M938 180V90 M992 180V64"/></g>
+<path d="M830 94L884 32L938 66L992 40" stroke="#bd9cff" stroke-width="6" fill="none"/>
+</svg>
