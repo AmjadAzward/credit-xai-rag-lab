@@ -1,4 +1,9 @@
-*
-!public/
-!public/**
-!vercel.json
+credit-xai/
+rag-eval/
+docs/
+assets/
+.venv/
+.env*
+*.py
+*.md
+.github/
